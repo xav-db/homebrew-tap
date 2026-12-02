@@ -1,6 +1,6 @@
 cask "stash" do
-  version "1.0.0"
-  sha256 "4cd6043a1e971c2a02e3305ba55559355fc68ac93816e4c2195b27461ba0a7f0"
+  version "1.1.0"
+  sha256 "e6569a4cd9de42fa68686300c1c28b3e53ba8f4181e245195da207ee313e3e12"
 
   url "https://github.com/xav-db/stash/releases/download/v#{version}/Stash-#{version}.dmg"
   name "Stash"
@@ -13,7 +13,12 @@ cask "stash" do
 
   uninstall quit: "app.stash.Stash"
 
-  zap trash: [
+  # Pinned secrets live in the login Keychain under this service.
+  zap script: {
+        executable: "/bin/sh",
+        args:       ["-c", "while /usr/bin/security delete-generic-password -s app.stash.Stash.pins >/dev/null 2>&1; do :; done"],
+      },
+      trash:  [
     "~/Library/Application Support/Stash",
     "~/Library/Preferences/app.stash.Stash.plist",
   ]
